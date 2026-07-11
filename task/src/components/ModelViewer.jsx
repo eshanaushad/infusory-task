@@ -1,6 +1,7 @@
 import React from 'react'
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, useGLTF, Center, Bounds } from "@react-three/drei";
+import { serverURL } from '../services/serverURL';
 
 function Model({ url }) {
     const { scene } = useGLTF(url);
@@ -32,7 +33,7 @@ function ModelViewer({ fileUrl }) {
             <Bounds fit clip observe margin={1.2}>
 
                 <Model
-                    url={`http://localhost:3000/uploads/${fileUrl}`}
+                    url={`${serverURL}/uploads/${fileUrl}`}
                 />
 
             </Bounds>
