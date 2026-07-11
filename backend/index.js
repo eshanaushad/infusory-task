@@ -17,8 +17,7 @@ server.use(
     express.static(path.join(__dirname, "uploads"))
 );
 
-const PORT = 3000
-server.listen(PORT,()=>{
-    console.log(`server running on ${PORT} port`);
-    
-})
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+    console.log(`Server running on ${PORT}`);
+});
